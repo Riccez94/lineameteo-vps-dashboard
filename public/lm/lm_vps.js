@@ -129,6 +129,9 @@
       points.push({x:new Date(previous).toISOString(),y:valueAt(previous)},{x:new Date(time).toISOString(),y:valueAt(time)});
       boundary.setUTCMonth(boundary.getUTCMonth()+1);
     }
+    if (boundary.getTime() === end) {
+      points.push({x: new Date(end - 1).toISOString(), y: valueAt(end - 1)});
+    }
     points.push({x:new Date(end).toISOString(),y:valueAt(end)});
     return points.filter(p=>p.y!==null);
   }
